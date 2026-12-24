@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Letter Room</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&display=swap');
+:root{--ink:#44372d;--paper:#eadcbd;--dark:#29231f;--muted:#81715f}
+*{box-sizing:border-box} body{margin:0;background:#292622;color:#eee8dc;font-family:'Cormorant Garamond',serif}
+button,input,textarea{font:inherit} .wrap{max-width:980px;margin:auto;padding:34px 20px 80px}
+header{text-align:center;margin:10px 0 34px} .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:#c4ad8b}
+h1{font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,7vw,65px);margin:10px 0;color:#f0e4cf}
+.sub{color:#c4b7a3;font-size:18px}
+.panel{background:#37312b;border:1px solid #5b4e40;border-radius:4px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0003}
+h2{font-family:'IM Fell English',serif;font-size:26px;font-weight:400;margin:0 0 14px;color:#ead9bc}
+label{display:block;color:#d8c6aa;margin:14px 0 6px;font-size:16px}
+input[type=text],textarea{width:100%;background:#211e1b;color:#f2e8d7;border:1px solid #6b5b49;padding:12px;border-radius:3px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+input[type=file]{width:100%;color:#d8c6aa}
+.hint{font-size:13px;color:#b7a995;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.envelope-choice{border:1px solid #75634e;background:#cbb894;color:#44372d;padding:16px 8px;text-align:center;cursor:pointer;border-radius:3px;transition:.2s}
+.envelope-choice.active{outline:2px solid #e6d0a9;outline-offset:3px;background:#e3d2b2}
+.env-icon{font-size:35px;display:block;margin-bottom:5px}
+button.primary{background:#d9c39e;color:#302820;border:0;padding:12px 22px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:18px;margin-top:16px}
+button.primary:hover{background:#f0dfbd}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e6d0a9;outline-offset:3px}
+.preview{display:none;text-align:center;margin-top:35px}
+.scene{min-height:410px;display:grid;place-items:center;perspective:1000px;overflow:hidden}
+.envelope{position:relative;width:min(90vw,470px);height:285px;background:#d8c6a4;box-shadow:0 22px 45px #0008;color:#544431;cursor:pointer;transition:transform .7s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.7%,#b9a580 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.7%,#c1ae89 50%,transparent 50.5%)}
+.flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:55%;background:#c9b48e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;filter:drop-shadow(0 4px 3px #6d5b43)}
+.seal{position:absolute;z-index:4;top:43%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#803e32;color:#e6cda3;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px #55412f}
+.address{position:absolute;z-index:2;top:58%;left:0;width:100%;font-family:'IM Fell English',serif;font-style:italic;font-size:25px}
+.envelope.open .flap{transform:rotateX(180deg)} .envelope.open .seal{opacity:0;transition:.2s}
+.letter-stage{display:none;max-width:700px;margin:25px auto 0;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
+.paper{position:relative;text-align:left;color:#493a2c;padding:clamp(28px,6vw,65px);min-height:520px;background-color:#eadcbd;background-image:radial-gradient(ellipse at 15% 20%,#fff4 0,transparent 30%),radial-gradient(ellipse at 85% 75%,#8d704012 0,transparent 35%),repeating-linear-gradient(0deg,#765b2608 0px,#765b2608 1px,transparent 1px,transparent 4px);box-shadow:0 15px 38px #0008;border:1px solid #cbb88f}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #a9926d55;pointer-events:none}
+.paper h3{font-family:'IM Fell English',serif;font-weight:400;font-size:24px;margin:0 0 24px}
+.letter-copy{white-space:pre-wrap;font-family:'Homemade Apple','Segoe Print',cursive;font-size:clamp(13px,2vw,17px);line-height:2.25;letter-spacing:.01em;overflow-wrap:anywhere}
+.signature{font-family:'Homemade Apple',cursive;text-align:right;margin-top:34px;font-size:20px}
+.scroll-note{color:#c9b99f;font-style:italic;margin:15px}
+.status{color:#c6b89f;font-size:14px;margin-top:12px}
+@media(max-width:600px){.wrap{padding:22px 14px 55px}.panel{padding:17px}.grid{gap:7px}.envelope{height:220px}.address{font-size:21px}.scene{min-height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">A small corner of the internet</div><h1>The Letter Room</h1><div class="sub">Some things deserve to be handwritten.</div></header>
+
+<section class="panel" id="composer">
+<h2>Compose a letter</h2>
+<label for="sender">From (optional)</label><input id="sender" type="text" placeholder="Your name">
+<label for="recipient">To</label><input id="recipient" type="text" placeholder="The person receiving this">
+<label for="sample">A picture of your handwriting</label><input id="sample" type="file" accept="image/*">
+<div class="hint">Use a clear photo of a few handwritten lines. This starter can preview your sample, but does not yet use AI to transform typed text into your exact handwriting. That needs an image-generation API integration.</div>
+<div id="sampleStatus" class="status">No handwriting sample selected.</div>
+<label for="message">Your letter</label><textarea id="message" placeholder="Write what you want them to read..."></textarea>
+<label for="puzzle">A question or clue to unlock it</label><input id="puzzle" type="text" placeholder="What was the name of the little café...?">
+<label for="answer">The correct answer</label><input id="answer" type="text" placeholder="Only the recipient should know">
+<label>Choose an envelope</label>
+<div class="grid">
+<button class="envelope-choice active" data-style="classic"><span class="env-icon">✉</span>Classic cream</button>
+<button class="envelope-choice" data-style="rose"><span class="env-icon">❦</span>Rose & parchment</button>
+<button class="envelope-choice" data-style="midnight"><span class="env-icon">✦</span>Midnight post</button>
+</div>
+<button class="primary" id="previewBtn">Prepare the letter</button>
+<div class="hint">This is a front-end prototype. It does not upload or store your letter online.</div>
+</section>
+
+<section class="preview" id="preview">
+<div class="eyebrow">Delivered by post, in spirit</div>
+<h2 id="toLine" style="font-family:'IM Fell English',serif;font-size:30px;font-weight:400">A letter for you</h2>
+<div class="scene">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open envelope">
+<div class="flap"></div><div class="address" id="envelopeAddress">For you,</div><div class="seal">✦</div>
+</div>
+</div>
+<div id="unlock" class="panel" style="max-width:520px;margin:20px auto">
+<h2>A little question first...</h2><p id="puzzleText"></p>
+<input id="guess" type="text" placeholder="Your answer">
+<button class="primary" id="unlockBtn">Unlock the letter</button>
+<div id="feedback" class="status"></div>
+</div>
+<div class="letter-stage" id="letterStage">
+<div class="paper">
+<h3>My dear <span id="paperRecipient">you</span>,</h3>
+<div class="letter-copy" id="letterCopy"></div>
+<div class="signature" id="signature"></div>
+</div>
+<div class="scroll-note">Take your time. There is no rush to reach the end.</div>
+</div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let style='classic', sampleUrl='';
+document.querySelectorAll('.envelope-choice').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.envelope-choice').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');style=b.dataset.style;
+}));
+$('sample').addEventListener('change',e=>{
+ const f=e.target.files[0]; if(!f)return;
+ if(sampleUrl)URL.revokeObjectURL(sampleUrl);
+ sampleUrl=URL.createObjectURL(f);
+ $('sampleStatus').textContent='Sample selected: '+f.name+' (reference preview only in this prototype).';
+});
+function openEnvelope(){
+ $('envelope').classList.add('open');
+}
+$('envelope').addEventListener('click',openEnvelope);
+$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+$('previewBtn').addEventListener('click',()=>{
+ const message=$('message').value.trim(), answer=$('answer').value.trim(), puzzle=$('puzzle').value.trim();
+ if(!message||!answer||!puzzle){alert('Please add your letter, puzzle and answer first.');return;}
+ $('toLine').textContent='A letter for '+($('recipient').value.trim()||'you');
+ $('envelopeAddress').textContent='For '+($('recipient').value.trim()||'you')+',';
+ $('puzzleText').textContent=puzzle;
+ $('paperRecipient').textContent=$('recipient').value.trim()||'you';
+ $('letterCopy').textContent=message;
+ $('signature').textContent=$('sender').value.trim();
+ $('envelope').className='envelope';
+ const env=$('envelope');
+ if(style==='rose'){env.style.background='#d9b7aa';env.querySelector('.flap').style.background='#c99c91';env.querySelector('.seal').style.background='#7d3540';}
+ else if(style==='midnight'){env.style.background='#55566a';env.querySelector('.flap').style.background='#414256';env.querySelector('.seal').style.background='#b38b4b';}
+ else{env.style.background='#d8c6a4';env.querySelector('.flap').style.background='#c9b48e';env.querySelector('.seal').style.background='#803e32';}
+ $('unlock').style.display='block';$('letterStage').style.display='none';$('feedback').textContent='';$('guess').value='';
+ $('preview').style.display='block';$('preview').scrollIntoView({behavior:'smooth'});
+});
+$('unlockBtn').addEventListener('click',()=>{
+ const expected=$('answer').value.trim().toLocaleLowerCase();
+ const guess=$('guess').value.trim().toLocaleLowerCase();
+ if(guess && guess===expected){
+  $('feedback').textContent='The envelope recognises you.';
+  $('unlock').style.display='none';$('letterStage').style.display='block';
+  setTimeout(()=>$('letterStage').scrollIntoView({behavior:'smooth',block:'start'}),250);
+ }else $('feedback').textContent='Not quite. Think again.';
+});
+</script>
+</body></html>
