@@ -1,142 +1,909 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Letter Room</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&display=swap');
-:root{--ink:#44372d;--paper:#eadcbd;--dark:#29231f;--muted:#81715f}
-*{box-sizing:border-box} body{margin:0;background:#292622;color:#eee8dc;font-family:'Cormorant Garamond',serif}
-button,input,textarea{font:inherit} .wrap{max-width:980px;margin:auto;padding:34px 20px 80px}
-header{text-align:center;margin:10px 0 34px} .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:#c4ad8b}
-h1{font-family:'IM Fell English',serif;font-weight:400;font-size:clamp(38px,7vw,65px);margin:10px 0;color:#f0e4cf}
-.sub{color:#c4b7a3;font-size:18px}
-.panel{background:#37312b;border:1px solid #5b4e40;border-radius:4px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0003}
-h2{font-family:'IM Fell English',serif;font-size:26px;font-weight:400;margin:0 0 14px;color:#ead9bc}
-label{display:block;color:#d8c6aa;margin:14px 0 6px;font-size:16px}
-input[type=text],textarea{width:100%;background:#211e1b;color:#f2e8d7;border:1px solid #6b5b49;padding:12px;border-radius:3px}
-textarea{min-height:150px;resize:vertical;line-height:1.5}
-input[type=file]{width:100%;color:#d8c6aa}
-.hint{font-size:13px;color:#b7a995;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.envelope-choice{border:1px solid #75634e;background:#cbb894;color:#44372d;padding:16px 8px;text-align:center;cursor:pointer;border-radius:3px;transition:.2s}
-.envelope-choice.active{outline:2px solid #e6d0a9;outline-offset:3px;background:#e3d2b2}
-.env-icon{font-size:35px;display:block;margin-bottom:5px}
-button.primary{background:#d9c39e;color:#302820;border:0;padding:12px 22px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:18px;margin-top:16px}
-button.primary:hover{background:#f0dfbd}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e6d0a9;outline-offset:3px}
-.preview{display:none;text-align:center;margin-top:35px}
-.scene{min-height:410px;display:grid;place-items:center;perspective:1000px;overflow:hidden}
-.envelope{position:relative;width:min(90vw,470px);height:285px;background:#d8c6a4;box-shadow:0 22px 45px #0008;color:#544431;cursor:pointer;transition:transform .7s}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.7%,#b9a580 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.7%,#c1ae89 50%,transparent 50.5%)}
-.flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:55%;background:#c9b48e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;filter:drop-shadow(0 4px 3px #6d5b43)}
-.seal{position:absolute;z-index:4;top:43%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#803e32;color:#e6cda3;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px #55412f}
-.address{position:absolute;z-index:2;top:58%;left:0;width:100%;font-family:'IM Fell English',serif;font-style:italic;font-size:25px}
-.envelope.open .flap{transform:rotateX(180deg)} .envelope.open .seal{opacity:0;transition:.2s}
-.letter-stage{display:none;max-width:700px;margin:25px auto 0;animation:rise 1.2s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
-.paper{position:relative;text-align:left;color:#493a2c;padding:clamp(28px,6vw,65px);min-height:520px;background-color:#eadcbd;background-image:radial-gradient(ellipse at 15% 20%,#fff4 0,transparent 30%),radial-gradient(ellipse at 85% 75%,#8d704012 0,transparent 35%),repeating-linear-gradient(0deg,#765b2608 0px,#765b2608 1px,transparent 1px,transparent 4px);box-shadow:0 15px 38px #0008;border:1px solid #cbb88f}
-.paper:before{content:"";position:absolute;inset:12px;border:1px solid #a9926d55;pointer-events:none}
-.paper h3{font-family:'IM Fell English',serif;font-weight:400;font-size:24px;margin:0 0 24px}
-.letter-copy{white-space:pre-wrap;font-family:'Homemade Apple','Segoe Print',cursive;font-size:clamp(13px,2vw,17px);line-height:2.25;letter-spacing:.01em;overflow-wrap:anywhere}
-.signature{font-family:'Homemade Apple',cursive;text-align:right;margin-top:34px;font-size:20px}
-.scroll-note{color:#c9b99f;font-style:italic;margin:15px}
-.status{color:#c6b89f;font-size:14px;margin-top:12px}
-@media(max-width:600px){.wrap{padding:22px 14px 55px}.panel{padding:17px}.grid{gap:7px}.envelope{height:220px}.address{font-size:21px}.scene{min-height:300px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Letter Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Homemade+Apple&family=La+Belle+Aurore&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #f6f1e7;
+      --cream: #efe6d5;
+      --sepia: #8c6d46;
+      --brown: #5c4d3c;
+      --rose: #cfa4a0;
+      --burgundy: #6e262e;
+      --gold: #b08d57;
+      --charcoal: #241f1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(176, 141, 87, 0.09), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(110, 38, 46, 0.06), transparent 45%),
+        var(--ivory);
+      color: var(--charcoal);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      z-index: 99;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .masthead {
+      text-align: center;
+      padding-bottom: 1.25rem;
+    }
+
+    .masthead .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sepia);
+      margin-bottom: 0.35rem;
+    }
+
+    .masthead h1 {
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .rule {
+      width: 68px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1rem auto;
+      opacity: 0.75;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.65s ease forwards;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.85rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--charcoal);
+      background: var(--charcoal);
+      color: var(--ivory);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal);
+      border-color: var(--sepia);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(140, 109, 70, 0.1);
+      border-color: var(--charcoal);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    .hero p {
+      max-width: 490px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    .panel {
+      background: #fbf8f1;
+      border: 1px solid rgba(140, 109, 70, 0.28);
+      padding: 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 28px rgba(36, 31, 28, 0.05);
+    }
+
+    .panel h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .panel .sub {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--brown);
+      margin-bottom: 1rem;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--sepia);
+      margin: 1rem 0 0.35rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      background: var(--ivory);
+      border: 1px solid rgba(140, 109, 70, 0.35);
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--burgundy);
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .upload-zone {
+      border: 1px dashed rgba(140, 109, 70, 0.5);
+      background: var(--ivory);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .upload-note {
+      font-size: 0.88rem;
+      color: var(--brown);
+      margin-top: 0.6rem;
+    }
+
+    #samplePreview {
+      display: none;
+      max-width: 100%;
+      max-height: 150px;
+      margin-top: 0.75rem;
+      border: 1px solid rgba(140, 109, 70, 0.3);
+    }
+
+    .hand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .hand-card {
+      border: 1px solid rgba(140, 109, 70, 0.32);
+      background: var(--ivory);
+      padding: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hand-card.selected {
+      border-color: var(--burgundy);
+      box-shadow: inset 0 0 0 1px var(--burgundy);
+      background: #fffdf8;
+    }
+
+    .hand-card .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sepia);
+      margin-top: 0.3rem;
+    }
+
+    .hand-apple {
+      font-family: 'Homemade Apple', cursive;
+      font-size: 0.95rem;
+      line-height: 2.15;
+    }
+
+    .hand-aurore {
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .hand-beanie {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 1.65rem;
+      line-height: 1.35;
+    }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .env-tile {
+      cursor: pointer;
+      padding: 0.55rem;
+      border: 1px solid transparent;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .env-tile.selected {
+      border-color: var(--burgundy);
+      background: rgba(110, 38, 46, 0.04);
+    }
+
+    .env-swatch {
+      height: 108px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .env-ivory {
+      background: linear-gradient(145deg, #f4ece0, #e4d6bd);
+      border: 1px solid #cbb99a;
+    }
+
+    .env-rose {
+      background: linear-gradient(145deg, #dfb8b4, #c79590);
+      border: 1px solid #b4807b;
+    }
+
+    .env-dark {
+      background: linear-gradient(145deg, #2d2622, #1b1714);
+      border: 1px solid var(--gold);
+    }
+
+    .dot-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .env-ivory .dot-seal {
+      background: radial-gradient(circle at 35% 35%, #a3333e, #5a1820);
+    }
+
+    .env-rose .dot-seal {
+      background: radial-gradient(circle at 35% 35%, #f2e4d1, #c6ae8f);
+    }
+
+    .env-dark .dot-seal {
+      background: radial-gradient(circle at 35% 35%, #d8b87d, #89672f);
+    }
+
+    .stage {
+      min-height: 74vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+
+    .float-box {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto 2rem;
+      perspective: 1000px;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 2px;
+      box-shadow: 0 20px 48px rgba(36, 31, 28, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .envelope-lid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      filter: brightness(0.95);
+    }
+
+    .env-ivory .envelope-lid {
+      background: #e2d4ba;
+    }
+
+    .env-rose .envelope-lid {
+      background: #c18d88;
+    }
+
+    .env-dark .envelope-lid {
+      background: #1a1512;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .addressee {
+      position: relative;
+      z-index: 2;
+      margin-top: 3.4rem;
+      font-family: 'Homemade Apple', cursive;
+      font-size: 1rem;
+    }
+
+    .env-dark .addressee {
+      color: #e8d2a6;
+    }
+
+    .wax {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .env-ivory .wax {
+      background: radial-gradient(circle at 30% 30%, #ab333e, #56171e);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .env-rose .wax {
+      background: radial-gradient(circle at 30% 30%, #f1e3cf, #b79c7b);
+      color: var(--brown);
+    }
+
+    .env-dark .wax {
+      background: radial-gradient(circle at 30% 30%, #dfc084, #7c5b26);
+      color: var(--charcoal);
+    }
+
+    .envelope-card.open .wax {
+      transform: translate(-50%, -50%) scale(1.38) rotate(20deg);
+      opacity: 0;
+    }
+
+    .envelope-card.open .envelope-lid {
+      transform: rotateX(175deg);
+    }
+
+    .puzzle-area {
+      max-width: 420px;
+      width: 100%;
+      transition: opacity 0.4s ease;
+    }
+
+    .puzzle-lead {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sepia);
+      margin-bottom: 0.45rem;
+    }
+
+    .puzzle-q {
+      font-size: 1.35rem;
+      font-style: italic;
+      margin-bottom: 1.15rem;
+    }
+
+    .puzzle-err {
+      color: var(--burgundy);
+      font-style: italic;
+      margin-top: 0.65rem;
+      min-height: 1.3rem;
+    }
+
+    .sheet {
+      background:
+        linear-gradient(180deg, rgba(140, 109, 70, 0.05) 0%, transparent 7%, transparent 93%, rgba(140, 109, 70, 0.07) 100%),
+        #f3ead8;
+      border: 1px solid rgba(140, 109, 70, 0.35);
+      box-shadow: 0 22px 58px rgba(36, 31, 28, 0.15);
+      padding: clamp(2rem, 6vw, 4rem) clamp(1.4rem, 5vw, 3.2rem);
+      margin: 1rem auto 3rem;
+      color: #2b2118;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      animation: unfold 1.05s ease forwards;
+    }
+
+    @keyframes unfold {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scaleY(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    .sheet .sign {
+      margin-top: 2.5rem;
+      text-align: right;
+    }
+
+    .closing-note {
+      text-align: center;
+      padding: 1.75rem 1rem 3rem;
+    }
+
+    .closing-note p {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--brown);
+      margin-bottom: 1.4rem;
+    }
+
+    .link-box {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 1rem 0;
+      background: var(--ivory);
+      border: 1px solid rgba(140, 109, 70, 0.4);
+      font-family: monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .fine-print {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--brown);
+      margin-top: 1.15rem;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="eyebrow">A small corner of the internet</div><h1>The Letter Room</h1><div class="sub">Some things deserve to be handwritten.</div></header>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="kicker">Personal Correspondence</div>
+      <h1>The Letter Room</h1>
+      <div class="rule"></div>
+    </header>
 
-<section class="panel" id="composer">
-<h2>Compose a letter</h2>
-<label for="sender">From (optional)</label><input id="sender" type="text" placeholder="Your name">
-<label for="recipient">To</label><input id="recipient" type="text" placeholder="The person receiving this">
-<label for="sample">A picture of your handwriting</label><input id="sample" type="file" accept="image/*">
-<div class="hint">Use a clear photo of a few handwritten lines. This starter can preview your sample, but does not yet use AI to transform typed text into your exact handwriting. That needs an image-generation API integration.</div>
-<div id="sampleStatus" class="status">No handwriting sample selected.</div>
-<label for="message">Your letter</label><textarea id="message" placeholder="Write what you want them to read..."></textarea>
-<label for="puzzle">A question or clue to unlock it</label><input id="puzzle" type="text" placeholder="What was the name of the little café...?">
-<label for="answer">The correct answer</label><input id="answer" type="text" placeholder="Only the recipient should know">
-<label>Choose an envelope</label>
-<div class="grid">
-<button class="envelope-choice active" data-style="classic"><span class="env-icon">✉</span>Classic cream</button>
-<button class="envelope-choice" data-style="rose"><span class="env-icon">❦</span>Rose & parchment</button>
-<button class="envelope-choice" data-style="midnight"><span class="env-icon">✦</span>Midnight post</button>
-</div>
-<button class="primary" id="previewBtn">Prepare the letter</button>
-<div class="hint">This is a front-end prototype. It does not upload or store your letter online.</div>
-</section>
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <p>Compose a handwritten letter, seal it in a vintage envelope behind a personal question, and share a single link that unfolds on screen.</p>
+        <button class="btn" id="goCreate">Write a letter</button>
+      </div>
+    </section>
 
-<section class="preview" id="preview">
-<div class="eyebrow">Delivered by post, in spirit</div>
-<h2 id="toLine" style="font-family:'IM Fell English',serif;font-size:30px;font-weight:400">A letter for you</h2>
-<div class="scene">
-<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open envelope">
-<div class="flap"></div><div class="address" id="envelopeAddress">For you,</div><div class="seal">✦</div>
-</div>
-</div>
-<div id="unlock" class="panel" style="max-width:520px;margin:20px auto">
-<h2>A little question first...</h2><p id="puzzleText"></p>
-<input id="guess" type="text" placeholder="Your answer">
-<button class="primary" id="unlockBtn">Unlock the letter</button>
-<div id="feedback" class="status"></div>
-</div>
-<div class="letter-stage" id="letterStage">
-<div class="paper">
-<h3>My dear <span id="paperRecipient">you</span>,</h3>
-<div class="letter-copy" id="letterCopy"></div>
-<div class="signature" id="signature"></div>
-</div>
-<div class="scroll-note">Take your time. There is no rush to reach the end.</div>
-</div>
-</section>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-let style='classic', sampleUrl='';
-document.querySelectorAll('.envelope-choice').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.envelope-choice').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');style=b.dataset.style;
-}));
-$('sample').addEventListener('change',e=>{
- const f=e.target.files[0]; if(!f)return;
- if(sampleUrl)URL.revokeObjectURL(sampleUrl);
- sampleUrl=URL.createObjectURL(f);
- $('sampleStatus').textContent='Sample selected: '+f.name+' (reference preview only in this prototype).';
-});
-function openEnvelope(){
- $('envelope').classList.add('open');
-}
-$('envelope').addEventListener('click',openEnvelope);
-$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
-$('previewBtn').addEventListener('click',()=>{
- const message=$('message').value.trim(), answer=$('answer').value.trim(), puzzle=$('puzzle').value.trim();
- if(!message||!answer||!puzzle){alert('Please add your letter, puzzle and answer first.');return;}
- $('toLine').textContent='A letter for '+($('recipient').value.trim()||'you');
- $('envelopeAddress').textContent='For '+($('recipient').value.trim()||'you')+',';
- $('puzzleText').textContent=puzzle;
- $('paperRecipient').textContent=$('recipient').value.trim()||'you';
- $('letterCopy').textContent=message;
- $('signature').textContent=$('sender').value.trim();
- $('envelope').className='envelope';
- const env=$('envelope');
- if(style==='rose'){env.style.background='#d9b7aa';env.querySelector('.flap').style.background='#c99c91';env.querySelector('.seal').style.background='#7d3540';}
- else if(style==='midnight'){env.style.background='#55566a';env.querySelector('.flap').style.background='#414256';env.querySelector('.seal').style.background='#b38b4b';}
- else{env.style.background='#d8c6a4';env.querySelector('.flap').style.background='#c9b48e';env.querySelector('.seal').style.background='#803e32';}
- $('unlock').style.display='block';$('letterStage').style.display='none';$('feedback').textContent='';$('guess').value='';
- $('preview').style.display='block';$('preview').scrollIntoView({behavior:'smooth'});
-});
-$('unlockBtn').addEventListener('click',()=>{
- const expected=$('answer').value.trim().toLocaleLowerCase();
- const guess=$('guess').value.trim().toLocaleLowerCase();
- if(guess && guess===expected){
-  $('feedback').textContent='The envelope recognises you.';
-  $('unlock').style.display='none';$('letterStage').style.display='block';
-  setTimeout(()=>$('letterStage').scrollIntoView({behavior:'smooth',block:'start'}),250);
- }else $('feedback').textContent='Not quite. Think again.';
-});
-</script>
-</body></html>
+    <!-- CREATE -->
+    <section id="view-create" class="view">
+      <div class="panel">
+        <h2>Handwriting</h2>
+        <p class="sub">Upload a photo of your handwriting for reference, or select a default handwritten style below.</p>
+        <div class="upload-zone">
+          <input type="file" id="sampleInput" accept="image/*" />
+          <img id="samplePreview" alt="Handwriting sample preview" />
+          <p class="upload-note">
+            Uploaded photos stay in your browser preview only. Because this static site has no server-side handwriting generator, your message is rendered with 100% text accuracy using your chosen script below.
+          </p>
+        </div>
+        <div class="hand-grid" id="handChoices">
+          <div class="hand-card selected" data-hand="hand-apple">
+            <div class="hand-apple">My dear friend,</div>
+            <div class="label">Fountain Classic</div>
+          </div>
+          <div class="hand-card" data-hand="hand-aurore">
+            <div class="hand-aurore">My dear friend,</div>
+            <div class="label">Airy Script</div>
+          </div>
+          <div class="hand-card" data-hand="hand-beanie">
+            <div class="hand-beanie">My dear friend,</div>
+            <div class="label">Warm Note</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Your Letter</h2>
+        <label class="lbl" for="toInput">Recipient's Name (Optional)</label>
+        <input type="text" id="toInput" placeholder="e.g., Hannah" />
+
+        <label class="lbl" for="bodyInput">Message</label>
+        <textarea id="bodyInput" placeholder="Write your letter here, including greetings, paragraphs, and closing lines..."></textarea>
+
+        <label class="lbl" for="signInput">Signature (Optional)</label>
+        <input type="text" id="signInput" placeholder="e.g., Yours always, Thomas" />
+      </div>
+
+      <div class="panel">
+        <h2>Envelope</h2>
+        <div class="env-grid" id="envChoices">
+          <div class="env-tile selected" data-env="env-ivory">
+            <div class="env-swatch env-ivory"><span class="dot-seal"></span></div>
+            <div>Aged Ivory &amp; Red Seal</div>
+          </div>
+          <div class="env-tile" data-env="env-rose">
+            <div class="env-swatch env-rose"><span class="dot-seal"></span></div>
+            <div>Dusty Rose</div>
+          </div>
+          <div class="env-tile" data-env="env-dark">
+            <div class="env-swatch env-dark"><span class="dot-seal"></span></div>
+            <div>Dark Vintage &amp; Gold</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Puzzle</h2>
+        <p class="sub">Set a question and answer the recipient must solve to break the seal.</p>
+        <label class="lbl" for="qInput">Question or Clue</label>
+        <input type="text" id="qInput" placeholder="What was the name of the café where we first met?" />
+
+        <label class="lbl" for="aInput">Answer</label>
+        <input type="text" id="aInput" placeholder="e.g., Corner Books" />
+      </div>
+
+      <div style="text-align: center; margin-top: 1.75rem;">
+        <button class="btn" id="sendLetter">Send this letter</button>
+      </div>
+    </section>
+
+    <!-- SHARE CONFIRMATION -->
+    <section id="view-share" class="view">
+      <div class="panel" style="text-align: center;">
+        <h2>Your letter is ready.</h2>
+        <p class="sub">Send it to someone special.</p>
+        <div class="link-box" id="shareUrlBox"></div>
+        <div class="actions">
+          <button class="btn" id="copyBtn">Copy letter link</button>
+          <button class="btn btn-ghost" id="nativeShareBtn" style="display: none;">Share</button>
+          <button class="btn btn-ghost" id="openNowBtn">Open envelope</button>
+        </div>
+        <p id="copyStatus" class="sub" style="margin-top: 0.75rem; min-height: 1.3rem;"></p>
+        <p class="fine-print">
+          Anyone with the full link can view this letter. The message is encoded inside the URL fragment without accounts or storage servers, and the puzzle acts as a playful gate rather than encryption.
+        </p>
+        <div class="rule"></div>
+        <button class="btn btn-ghost" id="anotherLetterBtn">Write another letter</button>
+      </div>
+    </section>
+
+    <!-- RECIPIENT: ENVELOPE & PUZZLE -->
+    <section id="view-envelope" class="view">
+      <div class="stage">
+        <div class="float-box">
+          <div class="envelope-card env-ivory" id="recEnvelope">
+            <div class="envelope-lid"></div>
+            <div class="wax">✦</div>
+            <div class="addressee" id="recAddressee"></div>
+          </div>
+        </div>
+        <div class="puzzle-area" id="puzzleBox">
+          <div class="puzzle-lead">A little question before you open this...</div>
+          <div class="puzzle-q" id="recQuestion"></div>
+          <input type="text" id="answerInput" placeholder="Type your answer..." style="text-align: center;" />
+          <div style="margin-top: 1rem;">
+            <button class="btn" id="unlockBtn">Unlock the letter</button>
+          </div>
+          <div class="puzzle-err" id="puzzleErr"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECIPIENT: SCROLLABLE LETTER -->
+    <section id="view-read" class="view">
+      <article class="sheet" id="letterSheet">
+        <div id="sheetBody"></div>
+        <div class="sign" id="sheetSign"></div>
+      </article>
+      <div class="closing-note">
+        <div class="rule"></div>
+        <p>A letter found its way to you. Perhaps it's your turn?</p>
+        <button class="btn" id="makeOwnBtn">Generate your own message</button>
+      </div>
+    </section>
+
+    <!-- INVALID LINK -->
+    <section id="view-broken" class="view">
+      <div class="panel" style="text-align: center;">
+        <h2>This letter link could not be opened.</h2>
+        <p class="sub">The address may be incomplete or altered.</p>
+        <button class="btn" id="brokenNewBtn">Write a letter</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const appState = {
+      hand: 'hand-apple',
+      env: 'env-ivory',
+      current: null
+    };
+
+    const viewMap = {
+      home: document.getElementById('view-home'),
+      create: document.getElementById('view-create'),
+      share: document.getElementById('view-share'),
+      envelope: document.getElementById('view-envelope'),
+      read: document.getElementById('view-read'),
+      broken: document.getElementById('view-broken')
+    };
+
+    function openView(name) {
+      Object.values(viewMap).forEach((el) => el.classList.remove('active'));
+      viewMap[name].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cleanAnswer(text) {
+      return (text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function toHashData(payload) {
+      const utf8 = new TextEncoder().encode(JSON.stringify(payload));
+      let binary = '';
+      utf8.forEach((byte) => {
+        binary += String.fromCharCode(byte);
+      });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromHashData(encoded) {
+      const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function resetForm() {
+      document.getElementById('toInput').value = '';
+      document.getElementById('bodyInput').value = '';
+      document.getElementById('signInput').value = '';
+      document.getElementById('qInput').value = '';
+      document.getElementById('aInput').value = '';
+      document.getElementById('sampleInput').value = '';
+      document.getElementById('samplePreview').style.display = 'none';
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    document.querySelectorAll('#handChoices .hand-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#handChoices .hand-card').forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+        appState.hand = card.dataset.hand;
+      });
+    });
+
+    document.querySelectorAll('#envChoices .env-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        document.querySelectorAll('#envChoices .env-tile').forEach((t) => t.classList.remove('selected'));
+        tile.classList.add('selected');
+        appState.env = tile.dataset.env;
+      });
+    });
+
+    document.getElementById('sampleInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('samplePreview');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        img.src = ev.target.result;
+        img.style.display = 'inline-block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('goCreate').addEventListener('click', () => openView('create'));
+    document.getElementById('anotherLetterBtn').addEventListener('click', () => {
+      resetForm();
+      openView('create');
+    });
+    document.getElementById('makeOwnBtn').addEventListener('click', () => {
+      resetForm();
+      openView('create');
+    });
+    document.getElementById('brokenNewBtn').addEventListener('click', () => {
+      resetForm();
+      openView('create');
+    });
+
+    document.getElementById('sendLetter').addEventListener('click', () => {
+      const body = document.getElementById('bodyInput').value;
+      const q = document.getElementById('qInput').value.trim();
+      const a = cleanAnswer(document.getElementById('aInput').value);
+
+      if (!body.trim()) {
+        alert('Please write a letter before generating a link.');
+        return;
+      }
+      if (!q || !a) {
+        alert('Please provide both a puzzle question and an answer.');
+        return;
+      }
+
+      const payload = {
+        to: document.getElementById('toInput').value.trim(),
+        body,
+        sign: document.getElementById('signInput').value.trim(),
+        hand: appState.hand,
+        env: appState.env,
+        q,
+        a
+      };
+
+      const url = `${window.location.origin}${window.location.pathname}#letter=${toHashData(payload)}`;
+      document.getElementById('shareUrlBox').textContent = url;
+      document.getElementById('copyStatus').textContent = '';
+
+      document.getElementById('copyBtn').onclick = () => {
+        navigator.clipboard.writeText(url).then(() => {
+          document.getElementById('copyStatus').textContent = 'Link copied to clipboard.';
+        });
+      };
+
+      const shareBtn = document.getElementById('nativeShareBtn');
+      if (navigator.share) {
+        shareBtn.style.display = 'inline-flex';
+        shareBtn.onclick = () => navigator.share({ title: 'The Letter Room', url }).catch(() => {});
+      } else {
+        shareBtn.style.display = 'none';
+      }
+
+      document.getElementById('openNowBtn').onclick = () => {
+        window.location.hash = `letter=${toHashData(payload)}`;
+        handleRoute();
+      };
+
+      openView('share');
+    });
+
+    function checkPuzzle() {
+      if (!appState.current) return;
+      const guess = cleanAnswer(document.getElementById('answerInput').value);
+      const err = document.getElementById('puzzleErr');
+
+      if (guess === appState.current.a) {
+        err.textContent = '';
+        document.getElementById('puzzleBox').style.opacity = '0';
+        document.getElementById('recEnvelope').classList.add('open');
+
+        setTimeout(() => {
+          const sheet = document.getElementById('letterSheet');
+          sheet.className = `sheet ${appState.current.hand || 'hand-apple'}`;
+          document.getElementById('sheetBody').textContent = appState.current.body;
+          document.getElementById('sheetSign').textContent = appState.current.sign || '';
+          openView('read');
+        }, 1000);
+      } else {
+        err.textContent = 'Not quite. Think again.';
+      }
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', checkPuzzle);
+    document.getElementById('answerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPuzzle();
+    });
+
+    function handleRoute() {
+      const h = window.location.hash;
+      if (h && h.startsWith('#letter=')) {
+        try {
+          const parsed = fromHashData(h.slice(8));
+          if (!parsed.body || !parsed.q || !parsed.a) {
+            throw new Error('Missing fields');
+          }
+          appState.current = parsed;
+
+          const envCard = document.getElementById('recEnvelope');
+          envCard.className = `envelope-card ${parsed.env || 'env-ivory'}`;
+          envCard.classList.remove('open');
+          document.getElementById('recAddressee').textContent = parsed.to ? `To ${parsed.to}` : '';
+          document.getElementById('recQuestion').textContent = parsed.q;
+          document.getElementById('answerInput').value = '';
+          document.getElementById('puzzleErr').textContent = '';
+          document.getElementById('puzzleBox').style.opacity = '1';
+
+          openView('envelope');
+        } catch {
+          openView('broken');
+        }
+      } else {
+        openView('home');
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    handleRoute();
+  </script>
+</body>
+</html>
